@@ -9,6 +9,7 @@ import Home from './components/Home';
 
 // Lazy load all other components
 const PdfMerger = lazy(() => import('./components/PdfMerger'));
+const PdfSplitter = lazy(() => import('./components/PdfSplitter'));
 const PdfCompressor = lazy(() => import('./components/PdfCompressor'));
 const GifMaker = lazy(() => import('./components/GifMaker'));
 const QrCodeTool = lazy(() => import('./components/QrCodeTool'));
@@ -42,6 +43,11 @@ function App() {
             <Route path="/pdf-merger/*" element={
               <Suspense fallback={<LoadingFallback />}>
                 <PdfMerger />
+              </Suspense>
+            } />
+            <Route path="/pdf-splitter/*" element={
+              <Suspense fallback={<LoadingFallback />}>
+                <PdfSplitter />
               </Suspense>
             } />
             <Route path="/pdf-compressor/*" element={

@@ -11,6 +11,7 @@ Welcome to **Web Tools**, your go-to client-side web application for a variety o
 ### PDF & Image Tools
 
 - **Client-side PDF merging**: Combine multiple PDFs into a single document with no backend processing
+- **Client-side PDF splitting** saves every page or selected pages as separate PDFs
 - **Client-side PDF compression**: Shrink scanned and image-heavy PDFs without uploading them anywhere
 - **Image to PDF conversion**: Convert and include images in your PDF documents
 - **No file uploads**: Your files stay on your device, ensuring maximum privacy
@@ -68,6 +69,7 @@ Check out the live deployment of the application here:
 ## 📋 Tools Available
 
 - **PDF & Image Merger**: Combine multiple PDFs and images into a single document
+- **PDF Splitter** saves individual PDF pages in your browser
 - **PDF Compressor**: Reduce PDF size locally in your browser
 - **Animated GIF Maker**: Turn images or video clips into GIFs without uploading them
 - **QR Code Generator & Scanner**: Create and scan QR codes for various purposes

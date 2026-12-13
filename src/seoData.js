@@ -2,12 +2,8 @@ const SITE_URL = 'https://web-tools.romitagl.com';
 const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.png`;
 
 export function normalizeSeoPath(pathname = '/') {
-  if (!pathname || pathname === '/') {
-    return '/';
-  }
-
-  const cleanPath = pathname.split('?')[0].split('#')[0];
-  return cleanPath.endsWith('/') ? cleanPath.slice(0, -1) : cleanPath;
+  const cleanPath = (pathname || '/').split(/[?#]/, 1)[0].replace(/\/+$/, '');
+  return cleanPath.replace(/\/index\.html$/i, '') || '/';
 }
 
 export function buildPublicUrl(pathname = '/') {
@@ -19,16 +15,16 @@ export const seoData = {
   '/': {
     title: 'Free Web Tools: PDF Merger, PDF Compressor, QR Code Generator & More',
     description:
-      '100% free and private web tools for merging PDFs, compressing PDFs, generating QR codes, formatting code, and more. Everything runs locally in your browser.',
+      'Free, private browser tools to merge, split, and compress PDFs, generate QR codes, format code, and more.',
     keywords:
-      'free web tools, pdf merger, pdf compressor, qr code generator, compress pdf online, merge pdf online, browser-based tools, privacy-first tools',
+      'free web tools, pdf merger, pdf splitter, pdf compressor, qr code generator, compress pdf online, merge pdf online, browser-based tools, privacy-first tools',
     schema: {
       '@context': 'https://schema.org',
       '@type': 'WebSite',
-      url: SITE_URL,
+      url: buildPublicUrl('/'),
       name: 'Web Tools by romitagl.com',
       description:
-        'Free, private web tools including PDF merging, PDF compression, QR code generation, code formatting, and more.',
+        'Free, private web tools including PDF merging, splitting, and compression, QR code generation, and code formatting.',
     },
   },
   '/pdf-merger': {
@@ -46,6 +42,37 @@ export const seoData = {
       description:
         'Combine multiple PDFs and images into a single document directly in your browser.',
       url: buildPublicUrl('/pdf-merger'),
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'EUR',
+      },
+    },
+  },
+  '/pdf-splitter': {
+    title: 'Split PDF into Individual Pages | Free PDF Splitter',
+    heading: 'PDF Splitter',
+    description:
+      'Split a PDF into one file per page. Extract all pages or selected ranges, then download a ZIP or individual PDFs. Free, with no uploads.',
+    keywords:
+      'split pdf online, extract pdf pages, separate pdf pages, free pdf splitter, browser pdf splitter',
+    guide: {
+      heading: 'How to split a PDF',
+      steps: [
+        'Choose a PDF or drop it into the tool. A password-protected PDF needs to be unlocked first.',
+        'Split all pages or enter a selection like 1, 3-5 to export pages 1, 3, 4, and 5.',
+        'Select ZIP archive to get all the resulting files in one download, or Individual PDFs to download them one at a time.',
+      ],
+    },
+    schema: {
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareApplication',
+      name: 'PDF Splitter',
+      applicationCategory: 'UtilitiesApplication',
+      operatingSystem: 'Web browser',
+      description: 'Save every page or selected pages of a PDF as individual files directly in your browser.',
+      url: buildPublicUrl('/pdf-splitter'),
+      featureList: ['Split every page or selected page ranges', 'Download as a ZIP or individual PDFs', 'Custom filename prefix'],
       offers: {
         '@type': 'Offer',
         price: '0',

@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { FileDown, FileText, Network, Code, FileCode, QrCode, Globe, Video, Film, Search, ArrowUpRight, ShieldCheck } from 'lucide-react';
+import { FileDown, FileText, Scissors, Network, Code, FileCode, QrCode, Globe, Video, Film, Search, ArrowUpRight, ShieldCheck } from 'lucide-react';
 import { categories, tools, toolPath } from '../toolCatalog';
 
-const icons = { FileDown, FileText, Network, Code, FileCode, QrCode, Globe, Video, Film };
+const icons = { FileDown, FileText, Scissors, Network, Code, FileCode, QrCode, Globe, Video, Film };
 
 export default function Home() {
   const [query, setQuery] = useState('');
@@ -20,7 +20,7 @@ export default function Home() {
             <p className="catalog-eyebrow">YOUR EVERYDAY BROWSER TOOLKIT</p>
             <h1 id="home-title">Essential Web Tools</h1>
             <p className="catalog-lead">Less busywork.<br /><span>More done.</span></p>
-            <p className="catalog-intro">Merge and compress PDFs, create GIFs, scan QR codes, and handle development tasks. Find the tool you need and get straight to work.</p>
+            <p className="catalog-intro">Merge, split, and compress PDFs, create GIFs, scan QR codes, and handle development tasks. Find the tool you need and get straight to work.</p>
             <a className="catalog-cta" href="#tools">Explore all {tools.length} tools <ArrowUpRight size={18} /></a>
           </div>
           <aside className="catalog-spotlight" aria-labelledby="spotlight-title">

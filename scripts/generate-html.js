@@ -25,6 +25,9 @@ function escapeHtml(text) {
 
 function buildStaticShell(route) {
   const seo = getSeoData(route);
+  const guide = seo.guide
+    ? `<h2>${escapeHtml(seo.guide.heading)}</h2><ol>${seo.guide.steps.map((step) => `<li>${escapeHtml(step)}</li>`).join('')}</ol>`
+    : '';
   const routeLinks = allRoutes
     .filter((linkedRoute) => linkedRoute !== route)
     .map((linkedRoute) => {
@@ -34,8 +37,9 @@ function buildStaticShell(route) {
 
   return [
     '<main class="seo-fallback">',
-    `<h1>${escapeHtml(seo.title)}</h1>`,
+    `<h1>${escapeHtml(seo.heading ?? seo.title)}</h1>`,
     `<p>${escapeHtml(seo.description)}</p>`,
+    guide,
     '<h2>Explore more free browser tools</h2>',
     `<ul>${routeLinks}</ul>`,
     '<p>File tools process locally in your browser. Website Scraper makes network requests and may use third-party proxies. JavaScript is required to use the interactive features.</p>',

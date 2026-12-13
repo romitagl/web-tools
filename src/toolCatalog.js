@@ -1,6 +1,6 @@
 // Shared by the home page, navigation, and generated static route menus.
 export const categories = [
-  { id: 'documents', name: 'Documents', description: 'Combine files and prepare PDFs for sharing.' },
+  { id: 'documents', name: 'Documents', description: 'Combine files, extract PDF pages, and reduce PDF size.' },
   { id: 'media', name: 'Media', description: 'Create animations and change video speed.' },
   { id: 'qr', name: 'QR codes', description: 'Connect people to links, Wi-Fi, and contact details.' },
   { id: 'developer', name: 'Developer & network', description: 'Format, encode, calculate, and explore.' },
@@ -8,6 +8,7 @@ export const categories = [
 
 export const tools = [
   { id: 'pdf-merger', name: 'PDF & Image Merger', category: 'documents', icon: 'FileText', description: 'Combine PDFs and images into one document, with files sorted by filename.', tags: ['Merge PDF', 'Images to PDF'] },
+  { id: 'pdf-splitter', name: 'PDF Splitter', category: 'documents', icon: 'Scissors', description: 'Save each page of a PDF as its own file. Export every page or choose the pages you need.', tags: ['Split PDF', 'Extract pages'] },
   { id: 'pdf-compressor', name: 'PDF Compressor', category: 'documents', icon: 'FileDown', description: 'Reduce scanned and image-heavy PDFs with quality presets and optional grayscale.', tags: ['Reduce size', 'Scanned PDFs'] },
   { id: 'gif-maker', name: 'Animated GIF Maker', category: 'media', icon: 'Film', description: 'Turn images or a video clip into a GIF. Adjust timing, size, and looping before downloading.', tags: ['Images to GIF', 'Video to GIF'] },
   { id: 'video-speed-controller', name: 'Video Speed Controller', category: 'media', icon: 'Video', description: 'Adjust video speed for slow motion or fast-forward effects, with a local preview.', tags: ['Slow motion', 'Fast-forward'] },

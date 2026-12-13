@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs';
 import React, { act } from 'react';
 
 import { MemoryRouter } from 'react-router-dom';
+import { tools } from '../../src/toolCatalog.js';
 
 let createRoot;
 let bootstrap;
@@ -56,10 +57,11 @@ async function mount(element) {
 test('catalog search and category filters preserve recovery from an empty result', async () => {
   const view = await mount(React.createElement(Home));
   try {
-    assert.equal(view.doc.querySelectorAll('.catalog-card').length, 9);
+    assert.equal(view.doc.querySelectorAll('.catalog-card').length, tools.length);
     const documents = [...view.doc.querySelectorAll('.catalog-filters button')].find(button => button.textContent.startsWith('Documents'));
     await act(async () => documents.click());
-    assert.equal(view.doc.querySelectorAll('.catalog-card').length, 2);
+    const documentCount = tools.filter((tool) => tool.category === 'documents').length;
+    assert.equal(view.doc.querySelectorAll('.catalog-card').length, documentCount);
     const input = view.doc.querySelector('input[type=search]');
     // Use the native setter so React's input tracking receives a real edit.
     await act(async () => {
@@ -70,7 +72,7 @@ test('catalog search and category filters preserve recovery from an empty result
     assert.ok(view.doc.querySelector('.catalog-empty'));
     assert.equal(documents.getAttribute('aria-pressed'), 'true');
     await act(async () => view.doc.querySelector('.catalog-empty button').click());
-    assert.equal(view.doc.querySelectorAll('.catalog-card').length, 9);
+    assert.equal(view.doc.querySelectorAll('.catalog-card').length, tools.length);
   } finally { await view.close(); }
 });
 
@@ -82,7 +84,7 @@ test('tool navigation exposes all routes and closes its mobile menu on selection
     assert.equal(toggle.getAttribute('aria-expanded'), 'true');
     const nav = view.doc.querySelector('[aria-label="Tool navigation"]');
     const routes = [...nav.querySelectorAll('a')].filter(link => link.getAttribute('href').startsWith('/') && link.getAttribute('href') !== '/');
-    assert.equal(routes.length, 9);
+    assert.equal(routes.length, tools.length);
     await act(async () => routes[0].click());
     assert.equal(toggle.getAttribute('aria-expanded'), 'false');
     assert.equal(routes[0].getAttribute('aria-current'), 'page');

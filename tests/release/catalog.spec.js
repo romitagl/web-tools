@@ -6,7 +6,8 @@ test('catalog finds tasks, combines category filters, and recovers from no resul
   await expect(page.locator('.catalog-card')).toHaveCount(tools.length);
   await page.getByRole('searchbox', { name: 'Search tools' }).fill('video');
   await expect(page.locator('.catalog-card')).toHaveCount(2);
-  await page.getByRole('button', { name: 'Documents 2' }).click();
+  const documentCount = tools.filter((tool) => tool.category === 'documents').length;
+  await page.getByRole('button', { name: `Documents ${documentCount}` }).click();
   await expect(page.getByRole('heading', { name: 'No tools found' })).toBeVisible();
   await page.getByRole('button', { name: 'Show all tools' }).click();
   await expect(page.locator('.catalog-card')).toHaveCount(tools.length);
